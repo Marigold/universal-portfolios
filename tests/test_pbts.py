@@ -185,7 +185,7 @@ def test_asset_without_prices_is_left_out_of_min_variance():
     X = (S / S.shift(1)).to_numpy()
     for x in X[:41]:
         algo.step(x, None)
-    assert np.array(algo.missing).any(axis=0)[2]
+    assert np.array(algo.missing)[:, 2].any()
 
 
 def test_frequency_is_passed_to_algo():
