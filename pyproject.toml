@@ -45,7 +45,7 @@ ci = [
     # formatter, and a new ty always finds new errors. Either turns CI red with
     # no code change, so upgrades happen deliberately.
     "ruff==0.16.0",
-    "ty==0.0.65",
+    "ty==1.1.0",
 ]
 dev = [
     {include-group = "ci"},
@@ -100,6 +100,8 @@ exclude = [
 # Noisy with pandas/numpy stubs — see etl for the same pattern
 invalid-argument-type = "ignore"
 no-matching-overload = "ignore"
-invalid-method-override = "ignore"
+incompatible-method-override = "ignore"
+# Split off from invalid-method-override in ty 1.0; ignored with it.
+lost-keyword-for-regular-parameter = "ignore"
 unused-ignore-comment = "ignore"
 unused-type-ignore-comment = "ignore"

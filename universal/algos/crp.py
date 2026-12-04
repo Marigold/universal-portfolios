@@ -55,7 +55,7 @@ class CRP(Algo):
             return x, y
 
         # init
-        import ternary  # ty: ignore[unresolved-import]
+        import ternary  # ty: ignore[import-not-found]
 
         data = data.dropna(how="any")
         data = data / data.iloc[0]

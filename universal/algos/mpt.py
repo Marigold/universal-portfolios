@@ -146,7 +146,7 @@ class MPT(Algo):
         sigma = self.cov_estimator.fit(X - 1)
         mu = self.mu_estimator.fit(X, sigma)
         vol = np.sqrt(np.diag(sigma))
-        sh = (mu - self.mu_estimator.rfr) / vol  # ty: ignore[unresolved-attribute]
+        sh = (mu - self.mu_estimator.rfr) / vol  # ty: ignore[missing-union-attribute]
         sh[vol == 0] = 0.0
 
         return mu, sigma, sh
@@ -239,7 +239,7 @@ class MPT(Algo):
             # use gamma as a function
             pass
         else:
-            gamma = gamma.reindex(x.index)  # ty: ignore[unresolved-attribute]
+            gamma = gamma.reindex(x.index)  # ty: ignore[missing-union-attribute]
             gamma_null = gamma[gamma.isnull()]
             assert len(gamma_null) == 0, (
                 f"gamma is missing values for {gamma_null.index}"
@@ -287,14 +287,14 @@ class MPT(Algo):
             bb = np.matrix(bb)
             return -mu * bb.T / np.sqrt(bb * sigma * bb.T + q) + fee_penalization
 
-        if self.allow_cash:  # ty: ignore[unresolved-attribute]
+        if self.allow_cash:  # ty: ignore[missing-attribute]
             cons = ({"type": "ineq", "fun": lambda b: max_leverage - sum(b)},)
         else:
             cons = ({"type": "eq", "fun": lambda b: max_leverage - sum(b)},)
 
         bounds = [(0.0, max_leverage)] * len(last_b)
 
-        max_weight = self.max_weight  # ty: ignore[unresolved-attribute]
+        max_weight = self.max_weight  # ty: ignore[missing-attribute]
         if max_weight:
             bounds = [(max(l, -max_weight), min(u, max_weight)) for l, u in bounds]
 
@@ -399,7 +399,7 @@ class MPT(Algo):
                 if max_leverage is None or max_leverage == float("inf"):
                     sol = solvers.qp(P, qq, G, h)
                 else:
-                    if self.allow_cash:  # ty: ignore[unresolved-attribute]
+                    if self.allow_cash:  # ty: ignore[missing-attribute]
                         G = matrix(np.r_[G, matrix(np.ones(n)).T])
                         h = matrix(np.r_[h, matrix([self.max_leverage])])
                         sol = solvers.qp(P, qq, G, h, initvals=last_b)
