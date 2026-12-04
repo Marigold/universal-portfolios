@@ -54,7 +54,7 @@ def profile(algo, data=None, to_profile=None):
         tools.profile(Anticor(window=30, c_version=False), to_profile=[Anticor.weights])
     """
     # dev-only dependency, absent from the lean CI env
-    from line_profiler import LineProfiler  # ty: ignore[unresolved-import]
+    from line_profiler import LineProfiler  # ty: ignore[import-not-found]
 
     if data is None:
         data = random_portfolio(n=1000, k=10, mu=0.0)

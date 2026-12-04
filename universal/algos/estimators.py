@@ -141,7 +141,7 @@ class CovarianceEstimator:
         cov = np.outer(std, std) * cov
 
         # put back zero covariance
-        cov = cov.reindex(X.columns).reindex(columns=X.columns).fillna(0.0)
+        cov = cov.reindex(X.columns).reindex(columns=X.columns).fillna(0.0)  # ty: ignore[missing-union-attribute]
 
         # turn on?
         # assert np.linalg.eig(cov)[0].min() > 0
@@ -317,7 +317,7 @@ class MixedEstimator:
 
     def __init__(self, window=None, alpha=0.0, beta=0.0):
         self.GLOBAL_SHARPE = (
-            SharpeEstimator.GLOBAL_SHARPE  # ty: ignore[unresolved-attribute]
+            SharpeEstimator.GLOBAL_SHARPE  # ty: ignore[missing-attribute]
         )
         self.historical_estimator = HistoricalEstimator(window=window)
         self.alpha = alpha
