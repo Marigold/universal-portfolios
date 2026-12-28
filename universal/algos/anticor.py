@@ -35,7 +35,10 @@ class Anticor(Algo):
         n, m = port.shape
         weights = 1.0 / m * np.ones(port.shape)
 
+        # rolling_corr gives the correlation of the last window of i with the window before
+        # it of j. Equation (3) of the paper needs the earlier window of i, so swap i and j.
         CORR, EX = tools.rolling_corr(port, port.shift(window), window=window)
+        CORR = CORR.transpose(0, 2, 1)
 
         if self.c_version:
             try:
